@@ -1,5 +1,129 @@
 # Changelog
 
+## [7.1.0](https://github.com/morluto/rea/compare/rea-agents-7.0.0...rea-agents-7.1.0) (2026-11-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* **oci:** OCI layout Evidence now reports an unknown subject. The selected path and layout-document snapshot digest are available in normalized_result.artifact.
+
+### Features
+
+* **artifacts:** inventory Android super image metadata ([#14928](https://github.com/morluto/rea/issues/14928)) ([a5aee4f](https://github.com/morluto/rea/commit/a5aee4f9e954e68496b0e50d377dab79baae29cf))
+* **evtx:** inventory Windows event log records offline ([aea385c](https://github.com/morluto/rea/commit/aea385cda1f940cc069ddabe469f94d49f03134b))
+* **iso9660:** stream files across separated extents ([#15190](https://github.com/morluto/rea/issues/15190)) ([358e4e5](https://github.com/morluto/rea/commit/358e4e52ad25a8c61860fb7d6a2809e8d97cbb6d))
+* **mcp:** advertise each tool's family in tools/list _meta ([#7154](https://github.com/morluto/rea/issues/7154)) ([d840860](https://github.com/morluto/rea/commit/d840860bd79472e167fb74c7a0219c8823a2ebf3))
+
+
+### Bug Fixes
+
+* **agentenv:** reject COM0 and LPT0 bundle names ([#14971](https://github.com/morluto/rea/issues/14971)) ([b5ff2de](https://github.com/morluto/rea/commit/b5ff2dece25f6860288de894755d69521907c4ba))
+* **agentenv:** stop dry-run tarball reads on cancellation ([#15205](https://github.com/morluto/rea/issues/15205)) ([d0694fb](https://github.com/morluto/rea/commit/d0694fb5b7d8426d7c776f6ecc904f8e03839976))
+* **analysis-view:** keep PTX text pages on Unicode boundaries ([#15222](https://github.com/morluto/rea/issues/15222)) ([913406f](https://github.com/morluto/rea/commit/913406fcf8396c33c793a2cc5b44a3db043f10a3))
+* **analysis-view:** return continuation for GPU pages at the byte limit ([#15206](https://github.com/morluto/rea/issues/15206)) ([81657cc](https://github.com/morluto/rea/commit/81657ccedea257a7138c11908a4681dc5986eca3))
+* **android-ota:** report bytes beyond the declared payload ([#15113](https://github.com/morluto/rea/issues/15113)) ([18dfe17](https://github.com/morluto/rea/commit/18dfe174253e20dff692f6cc89c2f97d4c31417d))
+* **android:** declare Android mapping and JNI fixed allowances ([#15183](https://github.com/morluto/rea/issues/15183)) ([31cec30](https://github.com/morluto/rea/commit/31cec30f51fb59b28a1849a67d09ab79b1c40094))
+* **artifacts:** bound embedded GLB images by the declared buffer length ([#15207](https://github.com/morluto/rea/issues/15207)) ([177e26e](https://github.com/morluto/rea/commit/177e26effb0a40247ae4c633491b2e23e83129a7))
+* **artifacts:** bound GLB embedded images by their declared buffer ([177e26e](https://github.com/morluto/rea/commit/177e26effb0a40247ae4c633491b2e23e83129a7))
+* **artifacts:** check signed BC4 and BC5 DDS payload extents ([#15208](https://github.com/morluto/rea/issues/15208)) ([d6c767b](https://github.com/morluto/rea/commit/d6c767b3f8b11c448de8aa9c7a26d926fd4b6168))
+* **artifacts:** classify member presence from the absent side coverage ([#15200](https://github.com/morluto/rea/issues/15200)) ([7f7d34a](https://github.com/morluto/rea/commit/7f7d34ad7c30a5fe015b642118dd40e8e9ac093d))
+* **artifacts:** distinguish content from containment changes ([#15165](https://github.com/morluto/rea/issues/15165)) ([784c3df](https://github.com/morluto/rea/commit/784c3df92566aa72579226720fcec1beaef8ec8e))
+* **artifacts:** read Ogg Opus channel mapping tables ([#14975](https://github.com/morluto/rea/issues/14975)) ([0fd18df](https://github.com/morluto/rea/commit/0fd18dfc951d34f753f285b5a9361237b8b2efb7))
+* **artifacts:** report macOS package bundle release versions ([#14860](https://github.com/morluto/rea/issues/14860)) ([e18ed55](https://github.com/morluto/rea/commit/e18ed55bac14191010efe91ba61489cab1d2ba55))
+* **artifacts:** retain deep comparison source chains ([#15191](https://github.com/morluto/rea/issues/15191)) ([ad7d590](https://github.com/morluto/rea/commit/ad7d590ecdb7f26df618f7d665ce9264ece76f7c))
+* **artifacts:** retain stored files in Godot PCK patches ([#15180](https://github.com/morluto/rea/issues/15180)) ([c86e86d](https://github.com/morluto/rea/commit/c86e86d697cc00dd00367ee2a4e726d4552e637e))
+* **artifacts:** verify legacy signed BC4 and BC5 DDS payload extents ([d6c767b](https://github.com/morluto/rea/commit/d6c767b3f8b11c448de8aa9c7a26d926fd4b6168))
+* **audit:** preserve env shebang argument ownership ([#14075](https://github.com/morluto/rea/issues/14075)) ([7485377](https://github.com/morluto/rea/commit/748537728fd7799f2d615bea9f6992b7653ba944))
+* **bflt:** reject relocation tables overlapping image segments ([#15188](https://github.com/morluto/rea/issues/15188)) ([6ea03cd](https://github.com/morluto/rea/commit/6ea03cd5c3411e14ec99c7baa66e39c0a519830a))
+* **bflt:** retain complete text when data is truncated ([#15160](https://github.com/morluto/rea/issues/15160)) ([309712c](https://github.com/morluto/rea/commit/309712cd0fe07ca0208974bd87a36d19d8b574a2))
+* **binary:** carry the runtime refusal's repair instruction in remediation ([#14123](https://github.com/morluto/rea/issues/14123)) ([a4f584f](https://github.com/morluto/rea/commit/a4f584f4a8ebecb66e883927e4df15a0e911c148))
+* **ci:** run npm lifecycle hooks in selected host lanes ([#15169](https://github.com/morluto/rea/issues/15169)) ([91380cf](https://github.com/morluto/rea/commit/91380cff6a6ce8b82b042ceb4e5013f3cc87a9d0))
+* **config:** validate target and loader options before printing MCP registrations ([#9279](https://github.com/morluto/rea/issues/9279)) ([66f0882](https://github.com/morluto/rea/commit/66f0882ece9c4c7b96d7d5633a9622dee27d7de4))
+* **conformance:** validate paired fixture count expectations ([#14125](https://github.com/morluto/rea/issues/14125)) ([81384ec](https://github.com/morluto/rea/commit/81384ecfdc58ea132a0b773d3bf91bdd8e50e7ab))
+* **devicetree:** read later FDT versions backwards compatible with v17 ([#14136](https://github.com/morluto/rea/issues/14136)) ([eb5cd34](https://github.com/morluto/rea/commit/eb5cd34258f35b7f12602c9fc95c4c9509c7be10))
+* **doctor:** omit package-runner cache shims from installations ([#15059](https://github.com/morluto/rea/issues/15059)) ([66ed787](https://github.com/morluto/rea/commit/66ed78735aab6490dd034b541b12d4d167ad47f8))
+* **dtbo:** keep coverage unknown beyond the declared image ([#15182](https://github.com/morluto/rea/issues/15182)) ([5c3c1ed](https://github.com/morluto/rea/commit/5c3c1edd72453746266691deca2c7355a8df9b0d))
+* **firmware:** recheck decoded member source on completion ([#15211](https://github.com/morluto/rea/issues/15211)) ([78c6d4c](https://github.com/morluto/rea/commit/78c6d4c5a862c8cad8fd74cb74d5bf10bb522731))
+* **glb:** preserve JSON chunk read failures ([#15181](https://github.com/morluto/rea/issues/15181)) ([e9d024a](https://github.com/morluto/rea/commit/e9d024af7784624f291c2f68241d190efcc57cac))
+* **hopper:** clarify publisher verification failures ([aeea7c2](https://github.com/morluto/rea/commit/aeea7c25ede5c5e6b16198e60c0eb0475ff6f5d8))
+* **iso9660:** read a directory record whose identifier padding byte is not zero ([#15020](https://github.com/morluto/rea/issues/15020)) ([72b74f0](https://github.com/morluto/rea/commit/72b74f090f3cfc78fc3a911609d3ab15456e127a))
+* **iso9660:** read a directory record's data length from its little-endian half ([#14801](https://github.com/morluto/rea/issues/14801)) ([244147a](https://github.com/morluto/rea/commit/244147a2a015961273b62853cc840e5cfa5b74b7))
+* **javascript:** scope candidate this event receivers ([#4656](https://github.com/morluto/rea/issues/4656)) ([1794085](https://github.com/morluto/rea/commit/17940852ed2a3123e950e3a8f085ad1fc00ee52d))
+* **json:** classify JSON input heap headroom and string-ceiling refusals ([#14949](https://github.com/morluto/rea/issues/14949)) ([6c7dffc](https://github.com/morluto/rea/commit/6c7dffc59b970fcfae023af3171d92ee0ac50f94))
+* **limits:** report details.limit for pyc budget refusals ([#14386](https://github.com/morluto/rea/issues/14386)) ([52b3358](https://github.com/morluto/rea/commit/52b3358f7e9abb8d2655b0bc66ed35c5fc539842))
+* **macos-pkg:** retain cpio hard-link contents ([#15157](https://github.com/morluto/rea/issues/15157)) ([76cb664](https://github.com/morluto/rea/commit/76cb6645be39cf3844f7a8bb4568b02d8a713595))
+* **native:** honor cancellation during PE alias expansion ([#9063](https://github.com/morluto/rea/issues/9063)) ([7dc0356](https://github.com/morluto/rea/commit/7dc03565311e11401e19e9730ff2c7dd3a907ee3))
+* **native:** keep inspect_macho usable when dyld_info rejects the chained-fixups seg_count ([#15147](https://github.com/morluto/rea/issues/15147)) ([c552392](https://github.com/morluto/rea/commit/c5523922480e7a9e13c7a4732a45e22ed656d2f5))
+* **nds:** bind file names to disjoint FNT subtables ([#15178](https://github.com/morluto/rea/issues/15178)) ([6053481](https://github.com/morluto/rea/commit/6053481d47c518af7de8e6a88a3579f1f95e7851))
+* **nds:** report unreachable file name directories ([#15192](https://github.com/morluto/rea/issues/15192)) ([c73940a](https://github.com/morluto/rea/commit/c73940aa722d9532f018f226c67cad49d38fab67))
+* **nro:** exclude ASET header bytes from asset ranges ([#15185](https://github.com/morluto/rea/issues/15185)) ([c91c504](https://github.com/morluto/rea/commit/c91c504089557f048b72989c632f504954757d46))
+* **oci:** keep unobserved directory identity unknown ([#15164](https://github.com/morluto/rea/issues/15164)) ([e98a1e6](https://github.com/morluto/rea/commit/e98a1e66ef231743144911e4dfd136bd7ad65f3f))
+* **paths:** keep console device extensions nonportable ([8f3878c](https://github.com/morluto/rea/commit/8f3878cc11413a9091a02e05b1116c0970969908))
+* **paths:** reject dotted console device names for portability ([#15220](https://github.com/morluto/rea/issues/15220)) ([8f3878c](https://github.com/morluto/rea/commit/8f3878cc11413a9091a02e05b1116c0970969908))
+* **paths:** reject Windows console device names ([#14972](https://github.com/morluto/rea/issues/14972)) ([4ca43e2](https://github.com/morluto/rea/commit/4ca43e2cb20f0edd86cdbf315a9c99c7b9b87468))
+* **process:** compare Windows server paths by native realpath ([#15044](https://github.com/morluto/rea/issues/15044)) ([60de294](https://github.com/morluto/rea/commit/60de294646b7a2fa2d651a78e092ffbdb82f7175))
+* **process:** report denied inspection as typed cleanup failures ([#9261](https://github.com/morluto/rea/issues/9261)) ([f5055cd](https://github.com/morluto/rea/commit/f5055cd2ed46a6d3bab28e8f90d82fd9381a5dbe))
+* **screenshots:** report the PNG comparison memory allowance ([#15217](https://github.com/morluto/rea/issues/15217)) ([6ec105b](https://github.com/morluto/rea/commit/6ec105be6df5223494ce440a799a18bc3ddf0a38))
+* **setup:** do not persist versioned launcher paths ([#15123](https://github.com/morluto/rea/issues/15123)) ([92c61a7](https://github.com/morluto/rea/commit/92c61a7c61a3ceed0e58ea22f60a3b7991e63eb1))
+* **setup:** name the detected host when Hopper setup does not apply ([#14449](https://github.com/morluto/rea/issues/14449)) ([57d817c](https://github.com/morluto/rea/commit/57d817cca3a3d7dbfd6f76d7046dec782476739f))
+* **tar:** account for retained pax owner names ([#15195](https://github.com/morluto/rea/issues/15195)) ([2f01f65](https://github.com/morluto/rea/commit/2f01f653cee86e3544f0e8fb892453c024d7e32d))
+* **ubi:** bound smaller-grid probe memoization ([#15168](https://github.com/morluto/rea/issues/15168)) ([9ab90fd](https://github.com/morluto/rea/commit/9ab90fd7f0bea8090f0e35ce0518abdfca00d9be))
+* **windows:** reject native addons with unusable delay-import tables ([#15216](https://github.com/morluto/rea/issues/15216)) ([608378c](https://github.com/morluto/rea/commit/608378c3112d146d6256653ceb3977932ffebd14))
+* **windows:** report the ACE count a private DACL check observed ([#14450](https://github.com/morluto/rea/issues/14450)) ([0985a6b](https://github.com/morluto/rea/commit/0985a6b053ae65932cf718040bd3b660a7a75bd5))
+
+
+### Performance Improvements
+
+* **apple:** build only the requested asset catalog page ([#14032](https://github.com/morluto/rea/issues/14032)) ([525b766](https://github.com/morluto/rea/commit/525b766213a4a44c0a9a0a8924e9a8189b166d8b))
+* **artifacts:** isolate offline session composition from deep providers ([#15194](https://github.com/morluto/rea/issues/15194)) ([aa01be1](https://github.com/morluto/rea/commit/aa01be1d0d5b333ce659024e5627455ca38cb1fa))
+* **audit:** avoid copying complete log lines ([#15184](https://github.com/morluto/rea/issues/15184)) ([2910817](https://github.com/morluto/rea/commit/291081729c2dd7565e0518687923a9f265ab0e49))
+* **ci:** confirm test-only macOS selection on Linux ([#15203](https://github.com/morluto/rea/issues/15203)) ([c12177c](https://github.com/morluto/rea/commit/c12177ce0dec26450538c6c7d71e04a345006780))
+* **ci:** summarize coverage on qualification shards ([#15145](https://github.com/morluto/rea/issues/15145)) ([4446a71](https://github.com/morluto/rea/commit/4446a71d705d840c4d4cf2a1a864e200d02ff520))
+* **evidence:** bound investigation closure worklist by depth ([#15193](https://github.com/morluto/rea/issues/15193)) ([62a4ac4](https://github.com/morluto/rea/commit/62a4ac4a1ce54fc7ff6a32c74322a7fc93bf824c))
+* **evidence:** bound link inspection frontier by records ([#15189](https://github.com/morluto/rea/issues/15189)) ([ba90eb2](https://github.com/morluto/rea/commit/ba90eb225510c1342c7513754e62d1139d73f472))
+* **evidence:** inspect retained records without building a bundle ([#15219](https://github.com/morluto/rea/issues/15219)) ([5f15fdf](https://github.com/morluto/rea/commit/5f15fdf457a890a149cbe574cce96e32422c1904))
+* **evidence:** retain snapshots across duplicate imports ([#15186](https://github.com/morluto/rea/issues/15186)) ([ea9dad0](https://github.com/morluto/rea/commit/ea9dad0039df6a50f09eb53251e10f7392e60313))
+* **mcp:** complete retained Evidence without rebuilding bundles ([#15210](https://github.com/morluto/rea/issues/15210)) ([891a999](https://github.com/morluto/rea/commit/891a999a127e47c93a53de817a4953f799364a6c))
+* **n64:** stream ROM byte-order normalization ([#15179](https://github.com/morluto/rea/issues/15179)) ([2b1f078](https://github.com/morluto/rea/commit/2b1f078f4dc5d64ab97e2bf76d56c3e46f0de7fb))
+* **png:** dispatch reconstruction filters once per scanline ([901d9a1](https://github.com/morluto/rea/commit/901d9a188efc96fb726c338d2820334a36ba8f7d))
+* **png:** reconstruct scanlines with one filter dispatch ([#11818](https://github.com/morluto/rea/issues/11818)) ([901d9a1](https://github.com/morluto/rea/commit/901d9a188efc96fb726c338d2820334a36ba8f7d))
+* **png:** reuse inflated scanline storage in screenshot comparisons ([6af7a04](https://github.com/morluto/rea/commit/6af7a04dd9661c65ca64648e17c9e117dc00cc77))
+* **png:** reuse scanline storage in screenshot comparisons ([#15215](https://github.com/morluto/rea/issues/15215)) ([6af7a04](https://github.com/morluto/rea/commit/6af7a04dd9661c65ca64648e17c9e117dc00cc77))
+
+
+### Code Refactoring
+
+* **artifacts:** share audit log reader lifecycle ([#15148](https://github.com/morluto/rea/issues/15148)) ([09a6374](https://github.com/morluto/rea/commit/09a6374afefa7cde2cbb8609a89661de4114977e))
+* **artifacts:** share GPU and media asset layout rules ([#15150](https://github.com/morluto/rea/issues/15150)) ([c83031b](https://github.com/morluto/rea/commit/c83031bac5f0a25306d702ee4219d697e226c240))
+* **audit:** share byte framing for offline audit logs ([#15162](https://github.com/morluto/rea/issues/15162)) ([40014da](https://github.com/morluto/rea/commit/40014da6e8d1264ac1cedc8ea2ebe03e7d7849d1))
+* **desktop:** share completed command answer recovery ([#15156](https://github.com/morluto/rea/issues/15156)) ([e6a39f8](https://github.com/morluto/rea/commit/e6a39f815a0854b25b7cd99c2935ba29312f802c))
+* **domain:** reuse graph projection and validation helpers ([#15173](https://github.com/morluto/rea/issues/15173)) ([5a213e4](https://github.com/morluto/rea/commit/5a213e43cac104918ce22f322121d6af4de77627))
+* **evidence:** reuse observed file reports for binary metadata ([#15161](https://github.com/morluto/rea/issues/15161)) ([546f94f](https://github.com/morluto/rea/commit/546f94f76678879c088e1779784a3c389ff2bcd1))
+* **firmware:** share admitted-file decoder buffering ([#15198](https://github.com/morluto/rea/issues/15198)) ([22511ed](https://github.com/morluto/rea/commit/22511ed8c4a81ac2bdee2545ec9d425e4bab715e))
+* **packages:** share package inspection budget contracts ([#15158](https://github.com/morluto/rea/issues/15158)) ([18f1086](https://github.com/morluto/rea/commit/18f108675693ffe0f0be609de8041a803a1f5602))
+* **views:** share page byte reservations ([#15152](https://github.com/morluto/rea/issues/15152)) ([f54b140](https://github.com/morluto/rea/commit/f54b1406c08fede0bca3fa13a5fe39285aaff806))
+
+
+### Documentation
+
+* **artifacts:** document Kubernetes audit log inventory ([#15187](https://github.com/morluto/rea/issues/15187)) ([11c8de1](https://github.com/morluto/rea/commit/11c8de1bc1c2ab922b190117e20ee48e90671db3))
+* **artifacts:** explain Kubernetes audit log inventory ([11c8de1](https://github.com/morluto/rea/commit/11c8de1bc1c2ab922b190117e20ee48e90671db3))
+* note symlink EPERM in Windows source test failures ([#7211](https://github.com/morluto/rea/issues/7211)) ([28772e6](https://github.com/morluto/rea/commit/28772e67d245661b4a66ef5a09353eafda483367))
+* **setup:** explain one-off CLI use without MCP registration ([#14973](https://github.com/morluto/rea/issues/14973)) ([5e51d46](https://github.com/morluto/rea/commit/5e51d46a31ae3b6612ca4570c5737b6977168a32))
+* **skill:** replace the staged workflow with the rules it encodes ([#10374](https://github.com/morluto/rea/issues/10374)) ([296410b](https://github.com/morluto/rea/commit/296410b97761729dd0b76bb451ee43596287f5d9))
+
+
+### Tests
+
+* **asar:** verify cleanup on the original file handle ([#15155](https://github.com/morluto/rea/issues/15155)) ([4ccc685](https://github.com/morluto/rea/commit/4ccc685dd5ed028bc625fdd8760539ce5a492d8d))
+* **beam:** reuse the CLI Evidence reader ([#15171](https://github.com/morluto/rea/issues/15171)) ([9732225](https://github.com/morluto/rea/commit/97322254dd95fee5dbfb72c2cf65de61ee2e282c))
+* **environment:** share the loopback capture fixture ([#15196](https://github.com/morluto/rea/issues/15196)) ([6aa231d](https://github.com/morluto/rea/commit/6aa231d20fabcf6e9f7dc20a4f65fe6e9096c651))
+* **ghidra:** wait for each fixture spawn before expiring startup ([#15172](https://github.com/morluto/rea/issues/15172)) ([112aac7](https://github.com/morluto/rea/commit/112aac745bd49411922908ffbb8364769b6a2c83))
+* **javascript:** prove receiver ownership by source location ([#15227](https://github.com/morluto/rea/issues/15227)) ([e9a6324](https://github.com/morluto/rea/commit/e9a6324a1cfa403f8138ab32fe9f1f5c3fe1cc01))
+* **mcp:** share listed tool calls across view suites ([#15149](https://github.com/morluto/rea/issues/15149)) ([e72779b](https://github.com/morluto/rea/commit/e72779bb268a75445a3569717ef5a201d2082614))
+* **mcp:** share server result readers ([#15174](https://github.com/morluto/rea/issues/15174)) ([0460fb7](https://github.com/morluto/rea/commit/0460fb757a990d30233524a6dbce4d9fb1b17fea))
+* **oci:** share descriptor budget refusal assertions ([#15159](https://github.com/morluto/rea/issues/15159)) ([39fa511](https://github.com/morluto/rea/commit/39fa51184d595336dd1e8dcd9e78fd1076dc6565))
+
 ## [7.0.0](https://github.com/morluto/rea/compare/rea-agents-6.10.1...rea-agents-7.0.0) (2026-11-30)
 
 ### Highlights
